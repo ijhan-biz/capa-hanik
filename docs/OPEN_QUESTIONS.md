@@ -12,6 +12,18 @@ Answer (2026-12-10):
 ## 대시보드 인터뷰
 
 <!-- question: Q-005 -->
-**Q-005 — 경고 기준, 지표 표시·집계, 목록 진입, 조치 저장 후 흐름을 어떻게 할까요?** 근거: 2026-12-11 요청, `docs/DOMAIN.md`의 지난 인터뷰 기록, `main`의 `data/manufacturing_defect_dataset.csv`. 선택지와 추천은 [사전 인터뷰 브리프](../specs/004-quality-monitoring/brief.md#choices)에 있다. 이 답변은 계획 승인과 별개다.
+**Q-005 — 경고 기준, 지표 표시·집계, 목록 진입, 조치 저장 후 흐름을 어떻게 할까요?** 근거: 2026-12-11 요청, `docs/DOMAIN.md`의 지난 인터뷰 기록, `main`의 `data/manufacturing_defect_dataset.csv`. 선택지와 추천은 [브리프의 인터뷰 기록](../specs/004-quality-monitoring/brief.md#choices)에 있다. 이 답변은 계획 승인과 별개다.
+
+Answer (2026-12-11):
+
+> threshold=1a, precision=2a, summary=3a, entry=4a, afterSave=5a
+
+답변 당시 이 기능에 차단된 슬라이스는 없었다. 이 답변은 구현 승인이 아니다.
+
+<!-- question: Q-006 -->
+**Q-006 — 인터뷰 답을 반영한 [계획서](../specs/004-quality-monitoring/brief.md)를 승인하시겠어요?** 승인하면 계획서의 두 단계와 검사 설정·필요한 도구 목록 변경까지 진행하고, 코드와 자동 확인을 커밋해 기존 초안 PR에 올린다. 최종 반영은 요청자가 결과를 확인하고 직접 병합한다.
+
+- **a (추천)** — 계획과 검사 설정·도구 목록 변경을 승인한다. 두 단계를 구현하고 검증해 기존 초안 PR에 올린다.
+- **b** — 계획을 수정한 뒤 다시 확인한다. 바꿀 부분을 함께 적으면 계획만 고치고 구현하지 않는다.
 
 Answer:
