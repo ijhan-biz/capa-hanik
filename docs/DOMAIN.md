@@ -11,4 +11,6 @@
 
 후보 사용자 여정: 생산 품질 담당자가 요약을 확인하고 위험 배치만 골라 해당 배치의 시정조치 한 건을 등록·수정한다. 회사 계정 로그인, 이메일 자동 발송, 엑셀 다운로드는 후보 기능에서도 제외한다(원 요청).
 
-원본 위치는 `data/manufacturing_defect_dataset.csv`다. 인터뷰에 기록된 원본 확인 내용만 인용했으며 워킹 스켈레톤은 원본을 읽거나 쓰지 않는다. 이후 업무 변경의 근거는 새 요청에 담긴 설명과 명시된 자료로 한정한다.
+원본 위치는 `data/manufacturing_defect_dataset.csv`다. `main`의 원본(헤더 1행, 데이터 3,240행)을 확인했다. 배치 번호는 원본 열에 없고, `DowntimePercentage`는 시간 대신 다운타임 비율이다. `DefectRate > 4.5`인 행은 376개이며, 이 중 8개는 소수 둘째 자리로 반올림하면 `4.50`이다. `DefectStatus`는 위험 기준을 대신하지 않는다(위험 조건과 `DefectStatus=0`을 동시에 충족하는 행 15개). 워킹 스켈레톤은 원본을 읽거나 쓰지 않는다(`app/src/app/page.tsx`, `app/src/testing/mocks/handlers/index.ts`).
+
+2026-12-11 요청은 “불량률 4.5 초과 배치를 빨간색으로 강조”라고 명시한다. 이전의 브라우저별 경고 기준 설정을 유지하는지, 표시·집계 및 저장 후 흐름은 Q-005에서 확인한다. 나머지 요청 인용은 [조회 명세](../specs/004-quality-monitoring/spec.md#clarifications)와 [조치 명세](../specs/005-corrective-actions/spec.md#clarifications)에 있다.

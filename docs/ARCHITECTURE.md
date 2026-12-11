@@ -80,4 +80,13 @@ flowchart LR
 
 공용 UI 패키지는 고정본 v0.0.2의 `ui/` 부품(Button, Form·FormDrawer, Input, Textarea, Select, Switch, Dialog, Drawer, Table, Dropdown, Notifications, Spinner, Link)을 현재 안정 의존성으로 옮긴 것이고, 고정본에 없는 Card와 Badge를 더했습니다: Tailwind 4는 `@config`로 고정본과 같은 프리셋(`tailwind-preset.cjs`)을 읽고, Storybook 프레임워크는 `@storybook/nextjs-vite`, 폼 스키마는 앱과 같은 zod 4입니다. `Button`은 `asChild`일 때 자식 요소 하나를 그대로 렌더합니다. 화면에 필요한 부품이 없으면 그 부품을 스토리와 함께 `ui/`에 먼저 만든 뒤 앱에서 가져다 씁니다.
 
+### 대시보드 기획에 적용할 관행
+
+| 관심사 | 근거와 적용 범위 |
+| --- | --- |
+| 비공개 화면과 시험용 읽기 요청 | 기존 `app/src/app/page.tsx`, `app/src/features/connection/api/get-connection.ts`, `app/mock-server.ts`의 서버 경계와 미전달 포트를 유지한다. 브라우저에 시험용 서버 주소를 공개하지 않는다. |
+| 요약·위험 표시·목록과 조치 입력 | `ui/src/components/card/card.tsx`, `ui/src/components/badge/badge.tsx`의 `destructive`, `ui/src/components/table/table.tsx`와 `pagination.tsx`, `ui/src/components/form/form-drawer.tsx`를 우선 사용한다. 참고의 `forms`·`api-layer`에서 `create-discussion.ts`와 `update-discussion.ts`의 입력 검증·변경 후 갱신 방식을 참고한다. |
+| 조치 저장 | 스켈레톤에는 저장이 없다. 참고의 `local-standins`에서 `app/src/testing/mocks/db.ts`의 `initializeDb`·`persistDb`와 `handlers/discussions.ts`의 쓰기 후 저장을 검토한다. 기존 복사 금지 목록의 인증 모델·예제 데이터·브라우저 공개 연결을 들이지 않는다. 저장 도구 추가는 대시보드 계획 승인 범위에서 별도로 확인한다. |
+| 확인 | `app/src/app/__tests__/connection.test.tsx`, `app/e2e/tests/smoke.spec.ts`의 실제 요청 경계와 브라우저 여정을 따른다. 참고의 `app-tests`를 따라 테스트가 만드는 조치에는 가짜 담당자와 입력만 사용한다. |
+
 [기능 지도](FEATURE_MAP.md) | [버전](VERSIONS.md) | [질문과 답](OPEN_QUESTIONS.md)
